@@ -80,7 +80,16 @@ header .spacer { flex: 1; }
 .btn.dark:hover, .btn.primary:hover { filter: brightness(1.12); }
 
 /* Baris ringkasan */
-.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 4px 24px 10px; font-size: 13px; color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 4px 24px 12px; }
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.panel-tabs { display: flex; gap: 4px; margin-left: auto; margin-right: -12px; }
+.panel-tabs .dock-tab { height: 32px; padding: 0 12px; border-radius: 8px; }
+.panel-tabs .dock-tab:hover { background: var(--seg-bg); }
+.panel-tabs .dock-tab.active { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 500; }
+.btn.plain { border-color: transparent; background: transparent; color: var(--muted); padding: 0 8px; }
+.btn.plain:hover { background: var(--seg-bg); color: var(--text); border-color: transparent; }
+#btn-file { padding-right: 8px; gap: 4px; }
+button:focus-visible, .search-wrap:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 .summary .lg { display: inline-flex; align-items: center; gap: 6px; }
 .summary .sq { width: 14px; height: 12px; border: 1px dashed var(--enabler-line); border-radius: 3px; background: var(--enabler-bg); }
 .summary[hidden] { display: none; }
@@ -230,6 +239,29 @@ details.note summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 }
 body.drawer-open .backdrop { display: block; }
 body.drawer-open .drawer { transform: none; }
+.drawer.form { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.drawer.form .drawer-head { align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.drawer.form .drawer-head h3 { font-size: 16px; font-weight: 600; }
+.drawer.form .edit-form { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 20px 24px 24px; gap: 20px; }
+.drawer.form .f-foot { padding: 12px 24px 16px; border-top: 1px solid var(--line); }
+.drawer.form .f-error:empty { display: none; }
+.drawer.form .f-error { margin-bottom: 8px; }
+.drawer.form .btn.danger { border-color: transparent; background: transparent; padding: 0 8px; margin-left: -8px; }
+.drawer.form .btn.danger:hover { background: var(--surface-2); }
+.drawer.form textarea { line-height: 1.5; }
+.f-parts { display: flex; flex-direction: column; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.edit-form .f-parts label { display: grid; grid-template-columns: 92px 1fr; gap: 0; align-items: start; }
+.edit-form .f-parts label + label { border-top: 1px solid var(--line); }
+.f-parts .key { padding: 8px 0 8px 12px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); }
+.edit-form .f-parts textarea { font: inherit; font-size: 13px; line-height: 20px; min-height: 36px; padding: 8px 12px 8px 0; border: none; border-radius: 0; background: none; resize: none; outline: none; field-sizing: content; }
+.f-parts label:focus-within { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--accent); }
+.f-body-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; font-size: 12px; color: var(--muted); }
+.f-body-head .link-btn { border: none; background: none; padding: 4px 8px; font-size: 12px; color: var(--text); }
+.f-body-head .link-btn:hover { background: var(--surface-2); }
+.f-body-box { display: flex; flex-direction: column; gap: 4px; flex: 1 0 auto; }
+.f-body-box textarea { flex: 1; }
+.f-changed { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; font-size: 13px; color: var(--muted); }
+.f-changed .btn { height: 32px; padding: 0 12px; }
 .drawer-head { display: flex; align-items: flex-start; gap: 10px; }
 .drawer-head h3 { margin: 0; font-size: 18px; flex: 1; }
 .id-chip { font-weight: 600; font-size: 12px; padding: 3px 8px; border-radius: 6px; flex: none;
@@ -248,8 +280,8 @@ body.drawer-open .drawer { transform: none; }
 /* Aplikasi: live, layar awal, panel Struktur */
 .live { display: none; align-items: center; gap: 4px; font-size: 12px; color: var(--st-done); white-space: nowrap; }
 body.watching .live { display: inline-flex; }
-body.landing-mode .search-wrap, body.landing-mode #btn-export, body.landing-mode #save-bar, body.landing-mode .tabs,
-body.landing-mode .summary, body.landing-mode .tools, body.landing-mode .dock, body.landing-mode .partial-bar { display: none; }
+body.landing-mode .search-wrap, body.landing-mode #btn-file, body.landing-mode #edit-pill, body.landing-mode #save-bar,
+body.landing-mode .toolbar, body.landing-mode .tools, body.landing-mode .dock, body.landing-mode .partial-bar { display: none; }
 .map.message { width: auto; }
 .landing { text-align: center; }
 .landing .actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 18px 0 8px; }
@@ -264,7 +296,11 @@ body.landing-mode .summary, body.landing-mode .tools, body.landing-mode .dock, b
 .struct-note { font-size: 12px; color: var(--muted); margin: 6px 0; }
 
 /* Mode edit */
-.save-bar { display: inline-flex; align-items: center; gap: 4px; }
+.save-bar { display: inline-flex; align-items: center; flex: none; }
+.save-bar .btn + .btn { margin-left: -1px; border-radius: 0 8px 8px 0; }
+.save-bar .btn:first-child { border-radius: 8px 0 0 8px; }
+.save-bar .btn:disabled { opacity: 1; color: var(--line-strong); }
+body.board .live { display: none; }
 .save-bar[hidden] { display: none; }
 .save-status { font-size: 12px; color: var(--muted); margin-right: 4px; white-space: nowrap; }
 .save-status.dirty { color: var(--st-progress); font-weight: 600; }
@@ -278,11 +314,13 @@ body.landing-mode .summary, body.landing-mode .tools, body.landing-mode .dock, b
 }
 .edit-form textarea {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5;
-  min-height: 300px; resize: vertical;
+  min-height: 300px; resize: vertical; border-radius: 8px; padding: 12px;
 }
+body.spec .edit-form #f-body { font: inherit; font-size: 13px; line-height: 20px; }
 .f-title { display: flex; align-items: center; gap: 8px; }
 .f-title input { flex: 1; font-weight: 600; }
-.f-row { display: grid; grid-template-columns: 1.1fr .6fr 1.6fr; gap: 8px; }
+.f-row { display: grid; grid-template-columns: 1.1fr .6fr 1.6fr; gap: 12px; }
+.edit-form .f-row input, .edit-form .f-row select { height: 36px; border-radius: 8px; }
 .f-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .f-chips .link-btn { margin: 0; cursor: pointer; }
 .f-error { color: var(--st-blocked); font-size: 13px; margin: 0; min-height: 1.2em; }
@@ -341,7 +379,11 @@ body.editing .block.activities[data-activity], body.editing .block.epics[data-ep
 .btn.icon { padding: 0 9px; }
 .btn.save { background: var(--save-bg); color: var(--save-text); border-color: var(--save-bg); font-weight: 600; }
 .btn.save:disabled { opacity: .5; }
-.summary .hint { color: var(--muted); opacity: .85; }
+.ctx-menu.help-menu { width: 360px; padding: 12px 16px; font-size: 13px; }
+.help-menu dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
+.help-menu dt { color: var(--text); }
+.help-menu dd { margin: 0; color: var(--muted); text-align: right; }
+.help-menu kbd { font: inherit; font-size: 12px; color: var(--text); padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface-2); }
 .ctx-menu {
   position: fixed; z-index: 30; min-width: 220px; padding: 6px; background: var(--surface); color: var(--text);
   border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--pop-shadow); display: flex; flex-direction: column;
@@ -407,8 +449,9 @@ body.spec .fold.journey { background: #2E5E6E; color: #FFFFFF; border-color: tra
 body.spec .fold.activity { background: #1E6B47; color: #C8F0D4; border-color: transparent; }
 .map.focused .cell { min-height: 160px; }
 .block.activities { scroll-margin-left: 24px; }
-.view-tools { display: inline-flex; align-items: center; gap: 8px; }
-.view-tools .btn { height: 30px; }
+.view-tools { display: inline-flex; align-items: center; gap: 4px; padding-right: 8px; border-right: 1px solid var(--line-strong); }
+.view-tools .tabs { margin-right: 4px; }
+.view-tools .btn { height: 32px; }
 .board-tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; color: var(--muted); white-space: nowrap; }
 .board-tag.stale { color: var(--st-blocked); }
 .edit-form .f-title textarea { flex: 1; min-height: 96px; font: inherit; font-size: 13px; }
@@ -432,9 +475,9 @@ body.editing .block.journeys { cursor: text; }
   html, body { height: auto; overflow: visible; background: #fff; }
   body { display: block; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  header .search-wrap, header .btn, header .live, header .tabs, header .save-bar, .tools, .dock, .partial-bar, .drawer, .backdrop, #file-input { display: none !important; }
+  header .search-wrap, header .btn, header .live, header .pill, header .save-bar, .view-tools, .panel-tabs, .tools, .dock, .partial-bar, .drawer, .backdrop, #file-input { display: none !important; }
   header { padding: 0 0 4px; }
-  .summary { padding: 0 0 8px; }
+  .toolbar { padding: 0 0 8px; }
   .card, .block { break-inside: avoid; }
   .main { display: block; }
   .viewport { overflow: visible; padding: 0; }
@@ -444,25 +487,26 @@ body.editing .block.journeys { cursor: text; }
 <body>
 <header>
   <h1 id="map-title">Story Map</h1>
-  <nav class="tabs" id="dock-tabs" aria-label="Panel"></nav>
-  <span class="spacer"></span>
+  <button class="pill" id="edit-pill" type="button" hidden><span class="pill-dot">●</span> <span id="save-status"></span></button>
   <span class="live" id="live" title="Map diperbarui otomatis setiap file disimpan">● Live</span>
-  <div class="save-bar" id="save-bar" hidden>
-    <button class="pill" id="edit-pill" type="button" title="Klik untuk keluar/masuk mode edit"><span class="pill-dot">●</span> <span id="save-status"></span></button>
-    <button class="btn icon" id="btn-undo" title="Undo (Ctrl+Z)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-    <button class="btn icon" id="btn-redo" title="Redo (Ctrl+Y)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
-  </div>
+  <span class="spacer"></span>
   <label class="search-wrap">
     <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
     <input id="search" class="search" type="search" placeholder="Cari story…" aria-label="Cari story">
   </label>
-  <button class="btn" id="btn-open" title="Pilih file markdown (.md)">Pilih file</button>
+  <div class="save-bar" id="save-bar" role="group" aria-label="Riwayat perubahan" hidden>
+    <button class="btn icon" id="btn-undo" title="Undo (Ctrl+Z)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="btn icon" id="btn-redo" title="Redo (Ctrl+Y)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+  </div>
+  <button class="btn" id="btn-file" type="button" aria-haspopup="menu">File<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
   <input id="file-input" type="file" accept=".md,text/markdown" hidden>
-  <button class="btn" id="btn-export" title="Simpan sebagai satu file HTML untuk dibagikan">Ekspor HTML</button>
   <button class="btn save" id="btn-save" hidden title="Simpan ke file .md (Ctrl+S)">Simpan</button>
   <button class="btn dark" id="btn-edit" hidden aria-pressed="false" title="Mode edit: ubah, tambah, hapus, geser story">Edit</button>
 </header>
-<div class="summary" id="summary" hidden></div>
+<div class="toolbar">
+  <div class="summary" id="summary" hidden></div>
+  <nav class="panel-tabs" id="dock-tabs" aria-label="Panel"></nav>
+</div>
 <div class="main">
   <div class="viewport" id="viewport">
     <div class="outside-banner" id="outside-banner" hidden>File diperbarui dari luar — perubahan Anda tetap ada dan akan digabung saat Simpan.</div>
@@ -2626,7 +2670,7 @@ function applyOps(markdown, ops, options = {}) {
       });
       box.appendChild(seg);
     }
-    const c = el('button', 'btn', 'Warna');
+    const c = el('button', 'btn plain', 'Warna');
     c.type = 'button';
     c.id = 'btn-colors';
     c.title = 'Ubah warna per level; klik kanan judul atau kartu untuk satu item';
@@ -2636,6 +2680,13 @@ function applyOps(markdown, ops, options = {}) {
       levelColorMenu(q.left, q.bottom + 6);
     });
     box.appendChild(c);
+    if (edit.on) {
+      const h = el('button', 'btn plain', 'Cara edit');
+      h.type = 'button';
+      h.id = 'btn-help';
+      h.addEventListener('click', e => { e.stopPropagation(); showHelp(h); });
+      box.appendChild(h);
+    }
     return box;
   }
 
@@ -2647,9 +2698,9 @@ function applyOps(markdown, ops, options = {}) {
     if (box.hidden) return;
     box.appendChild(viewTools());
     const c = summaryCounts(view);
-    box.appendChild(el('span', null, c.stories + ' story · ' + c.enablers + ' enabler' + (c.points ? ' · ' + c.points + ' pt' : '')));
+    box.appendChild(el('span', null, c.stories + ' story' + (c.enablers ? ' · ' + c.enablers + ' enabler' : '') + (c.points ? ' · ' + c.points + ' pt' : '')));
     if (edit.board && edit.ops.length) box.appendChild(el('span', null, stepCount() + ' perubahan di board'));
-    c.statuses.forEach(k => {
+    if (c.statuses.length > 1) c.statuses.forEach(k => { // satu status saja tidak perlu keterangan warna
       const lg = el('span', 'lg');
       lg.appendChild(el('span', 'dot ' + k));
       lg.appendChild(document.createTextNode(STATUS_LABEL[k]));
@@ -2661,7 +2712,30 @@ function applyOps(markdown, ops, options = {}) {
       lg.appendChild(document.createTextNode('Enabler'));
       box.appendChild(lg);
     }
-    if (edit.on) box.appendChild(el('span', 'hint', 'Dobel-klik ruang kosong untuk menambah · klik kanan judul untuk menu · N = story baru'));
+  }
+  function placeUnder(m, opener) {
+    const q = opener.getBoundingClientRect();
+    const fits = q.left + m.offsetWidth <= window.innerWidth - 24;
+    m.style.left = Math.max(8, fits ? q.left : q.right - m.offsetWidth) + 'px'; // tepi kanan layar: ratakan ke kanan tombol
+    m.style.top = q.bottom + 4 + 'px';
+  }
+  function showHelp(opener) {
+    closeMenu();
+    const m = el('div', 'ctx-menu help-menu');
+    m.id = 'ctx-menu';
+    const dl = el('dl');
+    [['Ubah story', 'Klik kartu'], ['Pindahkan story', 'Seret kartu'], ['Tambah story', 'Dobel-klik ruang kosong'],
+      ['Tambah di kotak terpilih', ['N']], ['Ubah nama judul', 'Dobel-klik judul'], ['Tambah, warnai, atau hapus', 'Klik kanan judul'],
+      ['Urungkan', ['Ctrl/⌘', 'Z']]].forEach(([what, how]) => {
+      dl.appendChild(el('dt', null, what));
+      const dd = el('dd');
+      if (Array.isArray(how)) how.forEach((k, i) => { if (i) dd.append(' '); dd.appendChild(el('kbd', null, k)); });
+      else dd.textContent = how;
+      dl.appendChild(dd);
+    });
+    m.appendChild(dl);
+    document.body.appendChild(m);
+    placeUnder(m, opener);
   }
 
   // ---------- dock: panel melayang + tab ----------
@@ -2697,7 +2771,8 @@ function applyOps(markdown, ops, options = {}) {
   // Panel muncul tepat di bawah tab di header.
   function positionDock() {
     const left = $('dock-tabs').getBoundingClientRect().left - document.querySelector('.main').getBoundingClientRect().left;
-    $('dock').style.setProperty('--dock-left', Math.max(16, Math.round(left)) + 'px');
+    const room = document.querySelector('.main').clientWidth - ($('dock').offsetWidth || 380) - 24; // tab ada di kanan: jangan keluar layar
+    $('dock').style.setProperty('--dock-left', Math.max(16, Math.round(Math.min(left, room))) + 'px');
   }
 
   function section(title) {
@@ -3272,12 +3347,14 @@ function applyOps(markdown, ops, options = {}) {
     document.body.classList.toggle('editing', edit.on);
     const n = stepCount();
     $('save-bar').hidden = !(ok && (edit.on || (n && !edit.board)));
+    $('edit-pill').hidden = $('save-bar').hidden;
+    document.body.classList.toggle('board', !!edit.board);
     $('btn-save').hidden = $('save-bar').hidden || edit.board; // board: tersimpan otomatis
     $('btn-edit').hidden = !ok || edit.on; // saat mode edit, pil di header dipakai untuk keluar
     const st = $('save-status');
     $('edit-pill').disabled = edit.board;
     $('edit-pill').classList.toggle('failed', edit.board && !!edit.unsaved);
-    $('edit-pill').title = edit.board ? 'Setiap perubahan langsung tersimpan di browser ini; file spec tidak berubah' : 'Klik untuk keluar/masuk mode edit';
+    $('edit-pill').title = edit.board ? 'Setiap perubahan langsung tersimpan di browser ini; file spec tidak berubah. Map ikut diperbarui saat file spec disimpan.' : 'Klik untuk keluar/masuk mode edit';
     st.textContent = edit.board ? (edit.unsaved ? 'Tidak tersimpan, pakai Ekspor HTML' : 'Tersimpan otomatis') : !edit.on ? n + ' perubahan belum disimpan'
       : n ? 'Mode edit · ' + n + ' perubahan'
       : edit.savedAt ? 'Mode edit · Tersimpan ' + hhmm(edit.savedAt) : 'Mode edit';
@@ -3319,6 +3396,7 @@ function applyOps(markdown, ops, options = {}) {
   function closeForm(force) {
     if (!force && formDirty() && !window.confirm('Buang perubahan di form?')) return false;
     form = null;
+    drawerEl.classList.remove('form');
     if (drawerEl.contains(document.activeElement)) document.activeElement.blur(); // agar Ctrl+Z langsung bekerja
     closeDrawer();
     if (edit.deferred) { edit.deferred = false; refresh(); } // file berubah dari luar selama form terbuka
@@ -3352,9 +3430,51 @@ function applyOps(markdown, ops, options = {}) {
     sel.value = value;
     return sel;
   }
+  // Kalimat story baku dipecah jadi tiga isian; kalimat lain tetap satu kolom supaya tidak ada yang hilang.
+  const PART_KEYS = ['Sebagai', 'Saya ingin', 'Agar'];
+  const joinParts = p => { const [a, b, c] = p.map(x => x.replace(/\s*\n\s*/g, ' ').trim() || '…'); return '**Sebagai** ' + a + ', **saya ingin** ' + b + ', **agar** ' + c + '.'; };
+  function storyParts(title) {
+    const m = /^\*\*Sebagai\*\* (.+?), \*\*saya ingin\*\* (.+?), \*\*agar\*\* (.+)$/.exec(title.trim());
+    if (!m) return null;
+    const p = [m[1], m[2], m[3].replace(/\.$/, '')];
+    return joinParts(p) === title.trim() || p[2] === '…' ? p.map(x => (x === '…' ? '' : x)) : null;
+  }
+  function partsEditor(title, parts) {
+    const box = el('div', 'f-parts');
+    const inputs = parts.map((value, i) => {
+      const l = el('label'), t = el('textarea');
+      l.appendChild(el('span', 'key', PART_KEYS[i]));
+      t.rows = i ? 2 : 1;
+      t.value = value;
+      t.placeholder = ['siapa yang memakai', 'apa yang ingin dilakukan', 'apa manfaatnya'][i];
+      t.addEventListener('input', () => { title.value = joinParts(inputs.map(x => x.value)); });
+      l.appendChild(t);
+      box.appendChild(l);
+      return t;
+    });
+    return box;
+  }
+  function resetRow(story) {
+    const row = el('div', 'f-changed');
+    row.appendChild(el('span', null, 'Berbeda dari file spec'));
+    const back = el('button', 'btn', 'Kembalikan ke isi spec');
+    back.id = 'f-reset';
+    back.addEventListener('click', () => {
+      if (!window.confirm('Buang editan board untuk ' + story.id + ' dan pakai isi spec?')) return;
+      closeForm(true);
+      edit.ops = edit.ops.filter(o => !(o.id === story.id && (o.op === 'update' || o.op === 'move')));
+      edit.redo = [];
+      delete edit.seen[story.id];
+      refresh();
+      saveBoard();
+    });
+    row.appendChild(back);
+    return row;
+  }
   function openEditForm(story) {
     if (form && !closeForm()) return;
     clear(drawerEl);
+    drawerEl.classList.add('form');
     const unscheduled = story.slice === BACKLOG_SLICE || story.slice === UNSCHEDULED_SLICE;
     const initial = { title: story.title, status: STATUS_LABEL[story.status],
       points: story.points === null ? '' : String(story.points), slice: unscheduled ? '' : story.slice,
@@ -3364,8 +3484,9 @@ function applyOps(markdown, ops, options = {}) {
     const head = el('div', 'drawer-head');
     head.appendChild(el('span', 'id-chip' + (story.prefix === 'EN' ? ' en' : ''), story.id));
     head.appendChild(el('h3', null, 'Edit story'));
-    const close = el('button', 'btn', '×');
+    const close = el('button', 'btn plain', '×');
     close.title = 'Tutup (Esc)';
+    close.setAttribute('aria-label', 'Tutup');
     close.addEventListener('click', () => closeForm());
     head.appendChild(close);
     drawerEl.appendChild(head);
@@ -3374,10 +3495,17 @@ function applyOps(markdown, ops, options = {}) {
     const title = el(model.spec ? 'textarea' : 'input'); // kalimat user story di file spec panjang
     title.id = 'f-title';
     title.value = initial.title;
-    const tRow = el('div', 'f-title');
-    tRow.appendChild(el('span', 'id-chip' + (story.prefix === 'EN' ? ' en' : ''), story.id + ' ·'));
-    tRow.appendChild(title);
-    f.appendChild(field(model.spec ? 'User story (kata kunci tebal ditulis **begini**)' : 'Judul', tRow));
+    if (story.board && story.board.state === 'changed') f.appendChild(resetRow(story));
+    const parts = model.spec ? storyParts(initial.title) : null;
+    if (parts) {
+      title.hidden = true;
+      f.appendChild(partsEditor(title, parts));
+      f.appendChild(title);
+    } else {
+      const tRow = el('div', 'f-title');
+      tRow.appendChild(title);
+      f.appendChild(field(model.spec ? 'User story' : 'Judul', tRow));
+    }
     const stale = story.board ? story.board.stale : [];
     const specNote = k => { if (stale.includes(k)) f.appendChild(el('div', 'spec-note', 'Isi terbaru di spec:\n' + specField(story.board.original, k))); };
     specNote('title');
@@ -3398,42 +3526,34 @@ function applyOps(markdown, ops, options = {}) {
     body.value = initial.body;
     body.spellcheck = false;
     const chips = el('div', 'f-chips');
-    [['story', '+ Sebagai/ingin/agar'], ['ac', '+ Acceptance Criteria'], ['subtask', '+ Sub-task']].forEach(([k, label]) => {
+    [['story', '+ Sebagai/ingin/agar'], ['ac', '+ Acceptance criteria'], ['subtask', '+ Sub-task']].filter(([k]) =>
+      !(k === 'story' && model.spec) && !(k === 'ac' && /\*\*Acceptance Criteria\*\*/i.test(initial.body))).forEach(([k, label]) => {
       const b = el('button', 'link-btn', label);
       b.type = 'button';
       b.dataset.insert = k;
       b.addEventListener('click', () => insertSnippet(body, SNIPPETS[k]));
       chips.appendChild(b);
     });
-    const bodyLabel = el('label', null, 'Isi story (markdown)');
-    bodyLabel.appendChild(chips);
-    bodyLabel.appendChild(body);
-    f.appendChild(bodyLabel);
+    const bodyBox = el('div', 'f-body-box'), bodyHead = el('div', 'f-body-head');
+    const bodyLabel = el('label', null, model.spec ? 'Acceptance criteria dan catatan' : 'Isi story');
+    bodyLabel.htmlFor = 'f-body';
+    bodyHead.appendChild(bodyLabel);
+    bodyHead.appendChild(chips);
+    bodyBox.appendChild(bodyHead);
+    bodyBox.appendChild(body);
+    f.appendChild(bodyBox);
     specNote('body');
 
     const err = el('p', 'f-error');
     err.id = 'f-error';
-    f.appendChild(err);
+    const foot = el('div', 'f-foot');
+    foot.appendChild(err);
 
     const actions = el('div', 'f-actions');
     const del = el('button', 'btn danger', 'Hapus story');
     del.id = 'f-delete';
     del.addEventListener('click', () => deleteStory(story));
     actions.appendChild(del);
-    if (story.board && story.board.state === 'changed') {
-      const back = el('button', 'btn', 'Kembalikan ke isi spec');
-      back.id = 'f-reset';
-      back.addEventListener('click', () => {
-        if (!window.confirm('Buang editan board untuk ' + story.id + ' dan pakai isi spec?')) return;
-        closeForm(true);
-        edit.ops = edit.ops.filter(o => !(o.id === story.id && (o.op === 'update' || o.op === 'move')));
-        edit.redo = [];
-        delete edit.seen[story.id];
-        refresh();
-        saveBoard();
-      });
-      actions.appendChild(back);
-    }
     actions.appendChild(el('span', 'spacer'));
     const cancel = el('button', 'btn', 'Batal');
     cancel.id = 'f-cancel';
@@ -3443,10 +3563,11 @@ function applyOps(markdown, ops, options = {}) {
     apply.id = 'f-apply';
     apply.addEventListener('click', applyForm);
     actions.appendChild(apply);
-    f.appendChild(actions);
+    foot.appendChild(actions);
     drawerEl.appendChild(f);
+    drawerEl.appendChild(foot);
     document.body.classList.add('drawer-open');
-    setTimeout(() => { title.focus(); if (initial.title === newStory('US').title) title.select(); }, 50);
+    setTimeout(() => { if (parts) { f.querySelector('.f-parts textarea').focus(); return; } title.focus(); if (initial.title === newStory('US').title) title.select(); }, 50);
   }
   function applyForm() {
     const v = formValues(), i = form.initial, err = $('f-error');
@@ -4112,8 +4233,15 @@ function applyOps(markdown, ops, options = {}) {
 
   // ---------- event ----------
   $('search').addEventListener('input', onSearch);
-  $('btn-open').addEventListener('click', openPicker);
-  $('btn-export').addEventListener('click', saveHtml);
+  $('btn-file').addEventListener('click', e => {
+    e.stopPropagation();
+    if (menuOpener === $('btn-file')) { closeMenu(); return; }
+    showMenu(0, 0, '', [
+      { key: 'open', label: 'Pilih file lain', action: openPicker },
+      { key: 'export', label: 'Ekspor HTML', action: saveHtml },
+    ], $('btn-file'));
+    placeUnder(document.getElementById('ctx-menu'), $('btn-file'));
+  });
   $('btn-edit').addEventListener('click', () => setEditMode(!edit.on));
   $('btn-undo').addEventListener('click', undo);
   $('edit-pill').addEventListener('click', () => setEditMode(!edit.on));
